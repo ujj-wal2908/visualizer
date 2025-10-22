@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Interactive Function Analyzer</title>
+    
+    <!-- Google Fonts for a modern look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+    <!-- KaTeX for LaTeX Rendering -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css" integrity="sha384-Xi8rHCmBmhbuyyhbI88391ZKP2dmfnOl4rT9ZfRI7zTDRGbadJnBFmkKg23i9Iez" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.js" integrity="sha384-X/XCfMm41VSsqRNQgDerQczD69XqmjOOOwYQvr/uuC+j4oaaGpoIK ΆKH+gfIL" crossorigin="anonymous"></script>
+
+    <!-- Embedded CSS -->
+    <style>
+        :root {
+            --primary-color: #007bff;
+            --secondary-color: #6c757d;
+            --derivative-color: #fd7e14;
+            --background-color: #f8f9fa;
+            --card-bg-color: #ffffff;
+            --text-color: #343a40;
+            --heading-color: #0056b3;
+            --border-radius: 12px;
+            --shadow: 0 6px 15px rgba(0,0,0,0.08);
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            line-height: 1.7;
+            margin: 0;
+            background-color: var(--background-color);
+            color: var(--text-color);
+        }
+
+        main {
+            padding: 20px 15px;
+        }
+
+        header {
+            background: linear-gradient(90deg, var(--primary-color), #0056b3);
+            color: white;
+            text-align: center;
+            padding: 2.5rem 1rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        h1 { margin: 0; font-size: 2.8em; font-weight: 700; }
+        h2 { color: var(--heading-color); border-bottom: 3px solid #e9ecef; padding-bottom: 10px; font-weight: 500; }
+        h3 { font-weight: 500; color: #333; margin-top: 20px; }
+
+        .container { max-width: 1100px; margin: 20px auto; padding: 0 15px; }
+        
+        .card {
+            background: var(--card-bg-color);
+            padding: 30px;
+            margin-bottom: 25px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+        }
+        
+        code {
+            background-color: #e9ecef;
+            padding: 0.2em 0.4em;
+            margin: 0;
+            font-size: 85%;
+            border-radius: 3px;
+        }
+
+        button {
+            padding: 10px 20px;
+            background-color: var(--primary-color);
+            color: #fff;
+            border: none;
+            cursor: pointer;
+            border-radius: 8px;
+            font-size: 1em;
+            font-weight: 500;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+        button:hover { background-color: var(--heading-color); transform: translateY(-2px); }
+        
+        .btn-add { background-color: #28a745; }
+        .btn-add:hover { background-color: #218838; }
+        
+        .btn-remove { background-color: #dc3545; padding: 5px 10px; font-size: 0.9em; }
+        .btn-remove:hover { background-color: #c82333; }
+        
+        .function-input-row { display: flex; gap: 15px; align-items: center; margin-bottom: 10px; }
+        .function-input-row input[type="text"] {
+            flex-grow: 1;
+            padding: 12px 15px;
+            border: 1px solid #ced4da;
+            border-radius: 8px;
+            font-size: 1em;
+        }
+        .function-input-row input[type="color"] { width: 40px; height: 40px; padding: 2px; border: none; background: none; border-radius: 8px; cursor: pointer; }
+        .katex-render { padding: 10px; background-color: #f1f3f5; border-radius: 8px; min-width: 100px; text-align: center; }
+
+        .plot-container { height: 450px; width: 100%; border-radius: var(--border-radius); overflow: hidden; }
+        .plot-legend { display: flex; justify-content: center; gap: 25px; margin-top: 15px; font-weight: 500; }
+        .legend-item { display: flex; align-items: center; gap: 8px; }
+        .color-box { width: 20px; height: 20px; border-radius: 4px; }
+
+        footer { text-align: center; padding: 25px; background-color: #343a40; color: #f8f9fa; }
+    </style>
+</head>
+<body>
+
+    <header><h1>Advanced Interactive Function Analyzer</h1></header>
+
+    <main>
+        <div class="container">
+            <div class="card">
+                <h2>The Link Between a Function and Its Derivative</h2>
+                <p>A function's behavior is described by its derivative, <code>f'(x)</code>, which represents the function's <strong>slope</strong> at any point.</p>
+                <ul>
+                    <li>When <strong><code>f'(x) > 0</code></strong> (the derivative is above the x-axis), the function <strong><code>f(x)</code> is increasing</strong>.</li>
+                    <li>When <strong><code>f'(x) < 0</code></strong> (the derivative is below the x-axis), the function <strong><code>f(x)</code> is decreasing</strong>.</li>
+                    <li>When <strong><code>f'(x) = 0</code></strong>, we have a <strong>critical point</strong>, often a local maximum or minimum.</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h2>How to Analyze Different Function Types</h2>
+                <p>The core principle is always to find the derivative <code>f'(x)</code> and determine where it is positive or negative.</p>
+                <ul>
+                    <li><strong>Polynomials (<code>x^3-3x</code>):</strong> Find the derivative and solve for <code>f'(x) = 0</code> to find critical points.</li>
+                    <li><strong>Exponentials (<code>a^x</code>):</strong> Always increasing if base <code>a > 1</code>; always decreasing if <code>0 < a < 1</code>.</li>
+                    <li><strong>Logarithms (<code>log(x)</code>):</strong> Always increasing if base <code>a > 1</code>; always decreasing if <code>0 < a < 1</code>.</li>
+                    <li><strong>Rational Functions (<code>1/x</code>):</strong> Analyze the sign of <code>f'(x)</code> between critical points and vertical asymptotes.</li>
+                </ul>
+            </div>
+            
+            <div class="card">
+                <h2>Visualization: Function vs. Its Derivative</h2>
+                <p>This tool automatically analyzes the <strong>first function</strong> from the plotter below. Observe how the function (blue) is increasing exactly where its derivative (orange) is above the x-axis.</p>
+                <div id="derivative-plot" class="plot-container"></div>
+                <div class="plot-legend">
+                    <span class="legend-item"><div class="color-box" style="background-color: var(--primary-color);"></div> f(x) - Original Function</span>
+                    <span class="legend-item"><div class="color-box" style="background-color: var(--derivative-color);"></div> f'(x) - Derivative</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>Multi-Function Plotter with LaTeX Rendering</h2>
+                <p>Enter one or more functions to plot. The derivative visualizer above will automatically update to analyze the first function in the list.</p>
+                
+                <div id="function-inputs-container"></div>
+                
+                <div style="margin-top: 20px; display: flex; gap: 15px;">
+                    <button id="add-function-btn" class="btn-add">Add Function</button>
+                    <button id="plot-button">Plot Functions</button>
+                </div>
+
+                <div id="main-plot" class="plot-container" style="margin-top: 20px;"></div>
+            </div>
+        </div>
+    </main>
+    
+    <footer>© All rights reserved RC ujjwal sharma</footer>
+
+    <!-- External Libraries -->
+    <script src="https://unpkg.com/mathjs/lib/browser/math.js"></script>
+    <script src="https://d3js.org/d3.v6.min.js"></script>
+    <script src="https://unpkg.com/function-plot/dist/function-plot.js"></script>
+    
+    <!-- Embedded JavaScript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const addFunctionBtn = document.getElementById('add-function-btn');
+            const plotBtn = document.getElementById('plot-button');
+            const inputsContainer = document.getElementById('function-inputs-container');
+            
+            let functionIdCounter = 0;
+            const defaultColors = ['#007bff', '#dc3545', '#28a745', '#ffc107', '#17a2b8', '#6f42c1'];
+
+            function addFunctionInput(func = '', color) {
+                functionIdCounter++;
+                const id = functionIdCounter;
+                const assignedColor = color || defaultColors[(id - 1) % defaultColors.length];
+
+                const row = document.createElement('div');
+                row.className = 'function-input-row';
+                row.id = `row-${id}`;
+                row.innerHTML = `
+                    <input type="color" value="${assignedColor}">
+                    <input type="text" placeholder="e.g., x^3 - sin(x)" value="${func}">
+                    <div class="katex-render" id="katex-${id}">f(x) = ?</div>
+                    <button class="btn-remove">Remove</button>
+                `;
+                inputsContainer.appendChild(row);
+
+                const textInput = row.querySelector('input[type="text"]');
+                textInput.addEventListener('keyup', () => renderKatex(textInput, row.querySelector(`#katex-${id}`)));
+                row.querySelector('.btn-remove').addEventListener('click', () => row.remove());
+
+                renderKatex(textInput, row.querySelector(`#katex-${id}`));
+            }
+
+            function renderKatex(input, output) {
+                const funcStr = input.value.trim();
+                try {
+                    katex.render(funcStr ? 'f(x) = ' + math.parse(funcStr).toTex() : 'f(x) = ?', output, { throwOnError: false });
+                } catch (e) {
+                    katex.render('f(x) = ?', output, { throwOnError: false });
+                }
+            }
+
+            function plotAll() {
+                const data = [];
+                inputsContainer.querySelectorAll('.function-input-row').forEach(row => {
+                    const func = row.querySelector('input[type="text"]').value.trim();
+                    const color = row.querySelector('input[type="color"]').value;
+                    if (func) data.push({ fn: func, color: color, graphType: 'polyline' });
+                });
+
+                // Plot for the main multi-function graph
+                try {
+                    functionPlot({ target: '#main-plot', data, grid: true, tip: { xLine: true, yLine: true } });
+                } catch (err) {
+                    document.getElementById('main-plot').innerHTML = `<p style="color:red; text-align:center;">Error plotting functions. Check syntax.</p>`;
+                }
+
+                // Plot for the derivative visualizer (using the first function)
+                const derivativePlotTarget = '#derivative-plot';
+                if (data.length > 0) {
+                    const firstFuncString = data[0].fn;
+                    try {
+                        // Use math.js to find the symbolic derivative. This is very robust.
+                        const derivativeString = math.derivative(firstFuncString, 'x').toString();
+                        
+                        functionPlot({
+                            target: derivativePlotTarget,
+                            title: `Analysis of f(x) = ${firstFuncString}`,
+                            data: [
+                                { fn: firstFuncString, color: 'var(--primary-color)' },
+                                { fn: derivativeString, color: 'var(--derivative-color)' }
+                            ],
+                            grid: true
+                        });
+                    } catch (err) {
+                         document.getElementById(derivativePlotTarget.slice(1)).innerHTML = `<p style="color:red; text-align:center;">Could not compute the derivative of the first function. Please check its syntax.</p>`;
+                    }
+                } else {
+                    document.getElementById(derivativePlotTarget.slice(1)).innerHTML = `<p style="text-align:center;">Enter a function below to analyze it.</p>`;
+                }
+            }
+
+            addFunctionBtn.addEventListener('click', () => addFunctionInput());
+            plotBtn.addEventListener('click', plotAll);
+            
+            // Initial state
+            addFunctionInput('x^3 - 4*x');
+            addFunctionInput('cos(x)');
+            plotAll();
+        });
+    </script>
+</body>
+</html>
